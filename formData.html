@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EA FC Mobile Group Registration</title>
+
+  <!-- Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;900&display=swap"
+    rel="stylesheet"/>
+
+      <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Styles -->
+    <style>
+        * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        }
+
+        body {
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 50%, #f8fafc 100%);
+        min-height: 100vh;
+        color: #0f172a;
+        line-height: 1.6;
+        }
+
+        .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1rem;
+        }
+
+        /* Main Content */
+        .main {
+        max-width: 42rem;
+        margin: 0 auto;
+        padding: 2rem 1rem;
+        }
+        .intro {
+        text-align: center;
+        margin-bottom: 2rem;
+        }
+        .intro h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.875rem;
+        font-weight: 900;
+        color: #0f172a;
+        margin-bottom: 1rem;
+        }
+        .intro p {
+        font-size: 1.125rem;
+        color: #64748b;
+        line-height: 1.7;
+        }
+
+        /* Card */
+        .card {
+        background: white;
+        border-radius: 0.75rem;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        margin-bottom: 1.5rem;
+        overflow: hidden;
+        }
+        .card-header {
+        padding: 1.5rem 1.5rem 0;
+        }
+        .card-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.125rem;
+        font-weight: 700;
+        color: #0f172a;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.5rem;
+        }
+        .card-title .dot {
+        width: 0.5rem;
+        height: 0.5rem;
+        background: #10b981;
+        border-radius: 50%;
+        }
+        .card-description {
+        color: #64748b;
+        font-size: 0.875rem;
+        }
+        .card-content {
+        padding: 1.5rem;
+        }
+
+        /* Form Elements */
+        .form-group {
+        margin-bottom: 1rem;
+        }
+        .form-group:last-child {
+        margin-bottom: 0;
+        }
+        .label {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #374151;
+        margin-bottom: 0.5rem;
+        }
+        .input,
+        .select,
+        .textarea {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid #d1d5db;
+        border-radius: 0.5rem;
+        font-size: 0.875rem;
+        transition: all 0.2s;
+        background: white;
+        }
+        .input:focus,
+        .select:focus,
+        .textarea:focus {
+        outline: none;
+        border-color: #10b981;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+        .textarea {
+        min-height: 100px;
+        resize: vertical;
+        }
+        .checkbox-group {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        }
+        .checkbox {
+        width: 1rem;
+        height: 1rem;
+        accent-color: #10b981;
+        }
+        .checkbox-label {
+        font-size: 0.875rem;
+        color: #374151;
+        cursor: pointer;
+        }
+
+        /* Button */
+        .submit-btn {
+        width: 100%;
+        padding: 0.75rem 1.5rem;
+        margin-bottom: 25px;
+        background: #10b981;
+        color: white;
+        border: none;
+        border-radius: 0.5rem;
+        font-size: 1.125rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        height: 3rem;
+        }
+        .submit-btn:hover:not(:disabled) {
+        background: #059669;
+        }
+        .submit-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        }
+
+        /* Footer Card */
+        .footer-card {
+        border-color: rgba(16, 185, 129, 0.2);
+        }
+        .footer-content {
+        padding: 1.5rem;
+        text-align: center;
+        }
+        .footer-title {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-bottom: 0.75rem;
+        }
+        .footer-title .dot {
+        width: 0.5rem;
+        height: 0.5rem;
+        background: #10b981;
+        border-radius: 50%;
+        }
+        .footer-title span {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #10b981;
+        }
+        .footer-text {
+        font-size: 0.875rem;
+        color: #64748b;
+        }
+
+        /* Toast Notification */
+        .toast {
+        position: fixed;
+        top: 1rem;
+        right: 1rem;
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 0.5rem;
+        padding: 1rem;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+        z-index: 1000;
+        max-width: 300px;
+        }
+        .toast.show {
+        transform: translateX(0);
+        }
+        .toast.success {
+        border-left: 4px solid #10b981;
+        }
+        .toast.error {
+        border-left: 4px solid #ef4444;
+        }
+        .toast-title {
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+        }
+        .toast-description {
+        font-size: 0.875rem;
+        color: #64748b;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+        .main {
+            padding: 1rem;
+        }
+        .intro h2 {
+            font-size: 1.5rem;
+        }
+        .intro p {
+            font-size: 1rem;
+        }
+        }
+    </style>
+</head>
+
+<body>
+
+      <!-- Main -->
+    <main class="main">
+        <div class="intro">
+        <h2>AWARDS ID</h2>
+        <p>Register your information to become part of our professional EA FC Mobile community. All data is securely stored and managed.</p>
+        </div>
+
+    <!-- Form -->
+        <form id="registrationForm">
+            <!-- Personal Info -->
+            <div class="card">
+                <div class="card-header">
+                <h3 class="card-title"><span class="dot"></span> Personal Information</h3>
+                <p class="card-description">Please provide your basic personal details</p>
+                </div>
+                <div class="card-content">
+                <div class="form-group">
+                    <label class="label" for="fullName">Full Name *</label>
+                    <input class="input" type="text" id="fullName" name="fullName" placeholder="Enter your full name" required />
+                </div>
+                <div class="form-group">
+                    <label class="label" for="regionOfOrigin">Region of Origin *</label>
+                    <input class="input" type="text" id="regionOfOrigin" name="regionOfOrigin" placeholder="Enter your region" required />
+                </div>
+                </div>
+            </div>
+
+            <!-- Game Info -->
+            <div class="card">
+                <div class="card-header">
+                <h3 class="card-title">⚽ Game Information</h3>
+                <p class="card-description">Your EA FC Mobile game details</p>
+                </div>
+                <div class="card-content">
+                <div class="form-group">
+                    <label class="label" for="gameNickname">Game Nickname *</label>
+                    <input class="input" type="text" id="gameNickname" name="gameNickname" placeholder="Your in-game display name" required />
+                </div>
+                <div class="form-group">
+                    <label class="label" for="uid">Player UID *</label>
+                    <input class="input" type="text" id="uid" name="uid" placeholder="Your unique player ID" required />
+                </div>
+                </div>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="card">
+                <div class="card-header">
+                <h3 class="card-title">📱 Contact Information</h3>
+                <p class="card-description">How we can reach you</p>
+                </div>
+                <div class="card-content">
+                <div class="form-group">
+                    <label class="label" for="phoneNumber">Phone Number / WhatsApp *</label>
+                    <input class="input" type="tel" id="phoneNumber" name="phoneNumber" placeholder="+62 822836284672" required />
+                </div>
+                <div class="form-group">
+                    <div class="checkbox-group">
+                    <input class="checkbox" type="checkbox" id="hasBeenInvited" name="hasBeenInvited" />
+                    <label class="checkbox-label" for="hasBeenInvited">I have already been invited to the group</label>
+                    </div>
+                </div>
+                </div>
+            </div>
+
+            <!-- Background Info -->
+            <div class="card">
+                <div class="card-header">
+                <h3 class="card-title">💭 Background Information</h3>
+                <p class="card-description">Tell us about your journey to our group</p>
+                </div>
+                <div class="card-content">
+                <div class="form-group">
+                    <label class="label" for="informationSource">Where did you hear about our league and why do you want to join? *</label>
+                    <textarea class="textarea" id="informationSource" name="informationSource" placeholder="Tell us how you discovered our group and what motivates you..." required></textarea>
+                </div>
+                </div>
+            </div>
+
+        <!-- Submit -->
+        <button type="submit" class="submit-btn" id="submitBtn">
+            Submit
+        </button>
+        </form>
+
+        <!-- Footer --> 
+        <div class="card footer-card"> 
+            <div class="footer-content"> 
+                <div class="footer-title"> 
+                    <span class="dot"></span> 
+                    <span>Data Privacy & Security</span> 
+                    <span class="dot"></span> 
+                </div> 
+                <p class="footer-text"> Your information is securely stored in our Google Sheets database and will only be used for group management and communication purposes. We respect your privacy and follow best practices for data protection. </p> 
+            </div> 
+        </div>
+    </main>
+
+    <!-- Toast -->
+    <div id="toast" class="toast">
+        <div class="toast-title" id="toastTitle"></div>
+        <div class="toast-description" id="toastDescription"></div>
+    </div>
+
+    <!-- Script -->
+    <script>
+        const form = document.getElementById('registrationForm');
+        const submitBtn = document.getElementById('submitBtn');
+
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwCP3qyninbazJ_ED7Q9XrQ0yCEDLPg6Ub8RhM56os--fzFQcrSI06pFtRw4lL8VYqBCA/exec"; // replace with your Apps Script Web App URL
+
+        // Greeting popup on page load
+            window.addEventListener('load', () => {
+            if (!localStorage.getItem('greeting_shown')) {
+                Swal.fire({
+                title: 'Welcome!',
+                text: 'Thanks for visiting our EA FC Mobile registration page.',
+                icon: 'info',
+                confirmButtonText: 'Let’s Start',
+                showClass: { popup: 'animate__animated animate__fadeInDown' },
+                hideClass: { popup: 'animate__animated animate__fadeOutUp' }
+                }).then(() => {
+                // tandai sudah pernah ditampilkan
+                localStorage.setItem('greeting_shown', 'true');
+                });
+            }
+            });
+
+
+        form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting...';
+
+        const formData = new FormData(form);
+        const data = {
+            nama_lengkap: formData.get('fullName'),
+            nickname: formData.get('gameNickname'),
+            uid: formData.get('uid'),
+            no_telfon: formData.get('phoneNumber'),
+            asal_daerah: formData.get('regionOfOrigin'),
+            alasan: formData.get('informationSource'),
+            status_invite: formData.get('hasBeenInvited') === 'on' ? "Sudah di invite" : "Belum di invite"
+        };
+
+        try {
+            const response = await fetch(SCRIPT_URL, {
+            method: 'POST',
+            body: new URLSearchParams(data)
+            });
+            const result = await response.json();
+
+            if (result.ok) {
+            form.reset();
+            Swal.fire({
+                title: 'Registration Successful!',
+                text: 'Thank you for joining our EA FC Mobile group!',
+                icon: 'success',
+                confirmButtonText: 'OK'
+          }).then(() => {
+                Swal.fire({
+                    title: 'WAJIB FOLLOW!',
+                  html: `
+                            <p style="margin-bottom:15px; font-size:15px; line-height:1.5;">
+                            Untuk ikut serta dalam event <strong>EA FC Mobile</strong>, pastikan kamu sudah follow 
+                            <span style="color:#25D366; font-weight:bold;">WhatsApp Channel</span> dan 
+                            <span style="color:#000; font-weight:bold;">TikTok Official</span> kita ya! 🤝<br><br>
+                            Yuk klik tombol di bawah ini:
+                            </p>
+                            <div style="display:flex; flex-direction:column; gap:10px;">
+                            <a href="https://whatsapp.com/channel/0029Vb5aadbK5cD5YbbVP73Y" target="_blank" class="swal2-confirm swal2-styled" style="background:#25D366;">📲 WhatsApp Channel</a>
+                            <a href="https://www.tiktok.com/@fcmobile_ids?_t=ZS-8zAB2L1rDjk&_r=1" target="_blank" class="swal2-confirm swal2-styled" style="background:#000;">🎵 TikTok Official</a>
+                            <button id="rulesBtn" class="swal2-confirm swal2-styled" style="background:#3498db;">📜 Lihat Rules Liga?</button>
+                            </div>
+                        `,
+                    showConfirmButton: false // biar nggak ada tombol default bawaan Swal
+                });
+
+                // event listener untuk tombol rules
+                document.getElementById("rulesBtn").addEventListener("click", () => {
+                    Swal.fire({
+                        title: '📜 RULES AWARDS ID S8',
+                        html: `
+                            <div style="text-align:left; max-height:400px; overflow-y:auto; font-size:14px; line-height:1.6; padding-right:10px;">
+                            <p><strong>📅 Berlaku mulai:</strong> 21 Agustus 2025<br>
+                            <strong>⚠ WAJIB dipatuhi!</strong> 1x Langgar = KICK</p>
+
+                            <p><strong>🎯 SYARAT RANK</strong><br>
+                            Rank VSA: Minimal Legend 3<br>
+                            Rank H2H: Minimal Legend 3<br>
+                            <em>MOHON DIBACA DAN DIPERHATIKAN!!</em></p>
+
+                            <p><strong>👥 JENIS MEMBER</strong><br>
+                            <u>A. MEMBER VSA (Serangan Versus)</u><br>
+                            - Wajib ikut turney & minimal 28 gol<br>
+                            - Tidak serang VSA = KICK / Denda Rp30.000<br>
+                            - Minimal OVR 111<br>
+                            - Dilarang ganti OVR selama mengikuti turnament<br><br>
+                            <u>B. MEMBER POIN</u><br>
+                            - Tidak wajib ikut VSA<br>
+                            - Wajib penuhi Poin Activity yang sudah ditetapkan<br>
+                            - Minimal poin activity ada di gambar panduan</p>
+
+                            <p><strong>💸 GAJIAN GEMS/TOKEN LIGA</strong><br>
+                            ❌ Tidak capai poin = Tidak gajian + Kick sementara<br>
+                            Mau tetap gajian? Bisa dengan bayar Rp15.000</p>
+
+                            <p><strong>📢 IZIN & KENDALA</strong><br>
+                            WAJIB lapor kalau ada kendala<br>
+                            Alasan ngadi-ngadi = KICK</p>
+
+                            <p><strong>🤝 SIKAP & ETIKA</strong><br>
+                            - Saling hormat pada sesama, terutama yang lebih tua<br>
+                            - Dilarang: Penghinaan, SARA<br>
+                            <em>Sanksi = KICK + BANNED + DIPUBLIKASI</em></p>
+
+                            <p><strong>🚫 DILARANG KERAS</strong><br>
+                            - Spamming<br>
+                            - Scam / Phishing<br>
+                            - Minta-minta<br>
+                            - Cheat<br>
+                            📌 Semua ini = KICK + BLACKLIST<br>
+                            ✅ Wajib saling support & positif!</p>
+
+                            <p><strong>🌟 AFFILIATE MEMBER</strong><br>
+                            - Jika mengajak teman/saudara/pacar/keluarga masuk jadi member AWARDS ID → Bisa dipertimbangkan jadi Admin Grup<br>
+                            - Bebas Denda jika melanggar.</p>
+                            </div>
+                        `,
+                        width: 700,
+                        confirmButtonText: '✅ Saya Mengerti',
+                        confirmButtonColor: '#27ae60',
+
+                    icon: 'info',
+                    confirmButtonText: 'Mengerti ✅'
+                    });
+                });
+                });
+
+            } else {
+            Swal.fire('Submission Failed', result.error || 'Please try again later.', 'error');
+            }
+        } catch (err) {
+            console.error(err);
+            Swal.fire('Network Error', 'Unable to submit form.', 'error');
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Submit';
+        }
+        });
+    </script>
+
+</body>
+</html>
